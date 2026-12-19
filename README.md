@@ -1,27 +1,16 @@
-![Vibration detector · Piezoelectric sensor · LM741 · NE555](./docs/portfolio-cover.svg)
+# How a vibration becomes an alert
 
-# Piezoelectric vibration detector
+![Illustrative signal chain from piezoelectric sensor to buzzer and LED](./docs/signal-chain.svg)
 
-**How does a small vibration light an LED?**
+*Illustrative traces, drawn to explain the circuit. No oscilloscope measurements are implied.*
 
-Follow the sensor pulse through amplification, timing and the transistor that drives the indicators. This circuit demonstrates local vibration sensing.
+The piezoelectric sensor produces a brief signal. The LM741 amplifies it and the NE555 stretches the event into a pulse long enough to see or hear. A BC548 drives the indicators.
 
-[Manikanta Mommileti](https://github.com/manikanta-nitw)  ·  [Project directory](https://github.com/manikanta-nitw#project-directory)
+## What limits the detector?
 
----
+An ordinary knock can trigger the circuit. The prototype indicates nearby motion and cannot identify an earthquake or estimate its magnitude.
 
-## Circuit Overview
-**Signal chain**
-
-- Piezo Sensor – Detects vibrations
-
-- LM741 Op-Amp – Amplifies weak signals
-
-- NE555 Timer (Monostable Mode) – Generates timed output pulse
-
-- BC548 Transistor – Drives buzzer and LED
-
-- Alert System – Visual and audible indication
+<details><summary>Component list and operating notes</summary>
 
 ## Components Used
 Component	Specification
@@ -80,10 +69,7 @@ Pin 6 (Output): Amplified signal to trigger NE555
 | No vibration       | >         | <         | LOW    | NE555 not triggered     |
 | Vibration detected | <         | >         | HIGH   | Triggers timer & buzzer |
 
-
-
 ## Working Principle
-
 
 1️⃣ Piezo Sensor Operation
 
@@ -138,75 +124,16 @@ LED lights up simultaneously
 
 Output remains active for ~2 seconds
 
-## Results
-Observed Behavior
+</details>
 
-Piezo generated detectable voltage
+## Bench observations
 
-LM741 amplified signal effectively
-
-NE555 triggered reliably
-
-LED and buzzer activated clearly
-
-Automatic reset after each event
-
-Performance Notes
-
-Good response to moderate vibrations
-
-Adjustable sensitivity
-
-Stable output without flickering
-
-Ready for repeated detections
-
-✅ Conclusion
-
-The Seismic Detector Circuit was successfully designed, built, and tested. The project demonstrates practical use of analog electronics for vibration detection and alert systems.
-
-The circuit is:
-
-Cost-effective
-
-Simple to understand
-
-Reliable for basic seismic or vibration detection
-
-It can be further enhanced by integrating digital processing, wireless communication, or data logging features.
-
-## Advantages
-
-Low cost and easily available components
-
-Simple and beginner-friendly design
-
-Visual and audible alerts
-
-Adjustable sensitivity
-
-Low power consumption
-
-## Limitations
-
-Limited sensitivity for distant vibrations
-
-No data logging or display
-
-Possibility of false triggers
-
-Limited detection range
-
-No remote or wireless alerts
+The LED and buzzer activated together and reset after each event. Sensitivity was adjustable. The circuit has no data logger or wireless reporting, and nearby disturbances can cause false triggers.
 
 ## References
 
-- EDN – Seismic Sensor Circuits
+EDN seismic sensor circuits · LM741 and NE555 datasheets · Electronics Tutorials · Practical Electronics for Inventors
 
-LM741 Datasheet
+---
 
-NE555 Timer Datasheet
-
-Electronics Tutorials
-
-Practical Electronics for Inventors
+[Manikanta Mommileti](https://github.com/manikanta-nitw) · [Project directory](https://github.com/manikanta-nitw#project-directory)
